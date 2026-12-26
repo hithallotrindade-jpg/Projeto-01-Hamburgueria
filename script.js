@@ -1,194 +1,58 @@
-const botoesAdicionar = document.querySelectorAll("[data-adicionar]");
-const itensCarrinho = document.querySelector("#itens-carrinho");
-const totalCarrinho = document.querySelector("#total-carrinho");
-const botaoLimpar = document.querySelector("#limpar-carrinho");
-const botaoFinalizar = document.querySelector("#finalizar-pedido");
-const nomeCliente = document.querySelector("#nome-cliente");
-const campoObservacoes = document.querySelector("#observacoes");
-const erroPedido = document.querySelector("#erro-pedido");
-const contadorCarrinho = document.querySelector("#contador-carrinho");
-
-const carrinho = {};
-
-function formatarMoeda(valor) {
-  return valor.toLocaleString("pt-BR", {
-    style: "currency",
-    currency: "BRL",
-  });
-}
-
-function atualizarCarrinho() {
-  itensCarrinho.innerHTML = "";
-
-  const produtos = Object.values(carrinho);
-  const carrinhoVazio = produtos.length === 0;
-
-  if (carrinhoVazio) {
-    const mensagem = document.createElement("p");
-    mensagem.textContent = "Seu carrinho está vazio.";
-    itensCarrinho.appendChild(mensagem);
-  }
-
-  let total = 0;
-
-  produtos.forEach((produto) => {
-    const subtotal = produto.preco * produto.quantidade;
-    total += subtotal;
-
-    const item = document.createElement("div");
-    item.classList.add("item-carrinho");
-
-    const nome = document.createElement("p");
-    nome.textContent = produto.nome;
-
-    const preco = document.createElement("p");
-    preco.textContent = `${formatarMoeda(produto.preco)} cada`;
-
-    const quantidade = document.createElement("p");
-    quantidade.textContent = `Quantidade: ${produto.quantidade}`;
-
-    const subtotalTexto = document.createElement("p");
-    subtotalTexto.textContent = `Subtotal: ${formatarMoeda(subtotal)}`;
-
-    const controles = document.createElement("div");
-
-    const diminuir = document.createElement("button");
-    diminuir.type = "button";
-    diminuir.textContent = "−";
-    diminuir.setAttribute("aria-label", `Diminuir ${produto.nome}`);
-    diminuir.addEventListener("click", () => {
-      alterarQuantidade(produto.nome, -1);
-    });
-
-    const aumentar = document.createElement("button");
-    aumentar.type = "button";
-    aumentar.textContent = "+";
-    aumentar.setAttribute("aria-label", `Aumentar ${produto.nome}`);
-    aumentar.addEventListener("click", () => {
-      alterarQuantidade(produto.nome, 1);
-    });
-
-    const remover = document.createElement("button");
-    remover.type = "button";
-    remover.textContent = "Remover";
-    remover.addEventListener("click", () => {
-      delete carrinho[produto.nome];
-      atualizarCarrinho();
-    });
-
-    controles.append(diminuir, aumentar, remover);
-
-    item.append(nome, preco, quantidade, subtotalTexto, controles);
-
-    itensCarrinho.appendChild(item);
-  });
-
-  const quantidadeTotal = produtos.reduce(
-    (soma, produto) => soma + produto.quantidade,
-    0,
-  );
-
-  contadorCarrinho.textContent = `${quantidadeTotal} ${quantidadeTotal === 1 ? "item" : "itens"} no carrinho`;
-
-  totalCarrinho.textContent = formatarMoeda(total);
-  botaoFinalizar.disabled = carrinhoVazio;
-}
-
-function alterarQuantidade(nome, alteracao) {
-  if (!carrinho[nome]) {
-    return;
-  }
-
-  carrinho[nome].quantidade += alteracao;
-
-  if (carrinho[nome].quantidade <= 0) {
-    delete carrinho[nome];
-  }
-
-  atualizarCarrinho();
-}
-
-botoesAdicionar.forEach((botao) => {
-  botao.addEventListener("click", () => {
-    const nome = botao.dataset.nome;
-    const preco = Number(botao.dataset.preco);
-
-    if (!nome || !Number.isFinite(preco) || preco <= 0) {
-      return;
-    }
-
-    if (carrinho[nome]) {
-      carrinho[nome].quantidade++;
-    } else {
-      carrinho[nome] = {
-        nome: nome,
-        preco: preco,
-        quantidade: 1,
-      };
-    }
-
-    atualizarCarrinho();
-
-    document.querySelector("#carrinho").scrollIntoView({
-      behavior: "smooth",
-    });
-  });
-});
-
-botaoLimpar.addEventListener("click", () => {
-  Object.keys(carrinho).forEach((nome) => {
-    delete carrinho[nome];
-  });
-
-  atualizarCarrinho();
-});
-
-botaoFinalizar.addEventListener("click", () => {
-  const produtos = Object.values(carrinho);
-
-  if (produtos.length === 0) {
-    return;
-  }
-
-  const nome = nomeCliente.value.trim();
-  const observacoes = campoObservacoes.value.trim();
-
-  if (!nome) {
-    erroPedido.textContent = "Digite seu nome para continuar.";
-    nomeCliente.focus();
-    return;
-  }
-
-  erroPedido.textContent = "";
-
-  let total = 0;
-
-  const linhas = produtos.map((produto) => {
-    const subtotal = produto.preco * produto.quantidade;
-    total += subtotal;
-
-    return `${produto.quantidade}x ${produto.nome} - ${formatarMoeda(subtotal)}`;
-  });
-
-  const mensagem = [
-    "Olá! Gostaria de fazer este pedido.",
-    `Nome: ${nome}`,
-    "",
-    ...linhas,
-    "",
-    `Total: ${formatarMoeda(total)}`,
-    ...(observacoes ? ["", `Observações: ${observacoes}`] : []),
-  ].join("\n");
-
-  const telefone = "55000000000";
-
-  const url = `https://wa.me/${telefone}?text=${encodeURIComponent(mensagem)}`;
-
-  window.open(url, "_blank", "noopener,noreferrer");
-});
-
-nomeCliente.addEventListener("input", () => {
-  erroPedido.textContent = "";
-});
-
-atualizarCarrinho();
+const WHATSAPP_LOJA = "5563992563756";
+const STORAGE_KEY = "binos-burguer-carrinho-v2";
+const imagens = "img/produtos/";
+const produtos = [
+ {id:"classic",nome:"Classic Burger",categoria:"burgers",preco:24.9,descricao:"Pão brioche, burger bovino suculento, queijo prato, alface, tomate e molho da casa.",imagem:"x-salada.jpg",selo:"Clássico",ingredientes:["Pão brioche","Hambúrguer bovino 150g","Queijo prato","Alface","Tomate","Molho da casa"],extras:[["Bacon crocante",4],["Cheddar cremoso",3],["Ovo",2],["Cebola caramelizada",3]]},
+ {id:"bacon",nome:"Bacon Supreme",categoria:"burgers",preco:29.9,descricao:"Burger bovino, cheddar derretido, bacon crocante e maionese defumada.",imagem:"bacon-supreme.jpg",selo:"Mais pedido",ingredientes:["Pão brioche","Hambúrguer bovino 150g","Cheddar","Bacon","Maionese defumada"],extras:[["Bacon extra",4],["Cheddar extra",3],["Cebola crispy",3],["Picles",2]]},
+ {id:"duplo",nome:"Duplo Cheddar",categoria:"burgers",preco:34.9,descricao:"Dois burgers bovinos, dobro de queijo cheddar e molho especial.",imagem:"duplo-burger.jpg",selo:"Para os famintos",ingredientes:["Pão australiano","2 hambúrgueres bovinos","Cheddar duplo","Cebola roxa","Molho especial"],extras:[["Bacon",4],["Burger extra",8],["Cheddar extra",3],["Cebola caramelizada",3]]},
+ {id:"salada",nome:"X-Salada Fresh",categoria:"burgers",preco:22.9,descricao:"Burger artesanal com queijo, alface crocante, tomate e molho leve.",imagem:"x-salada.jpg",ingredientes:["Pão tradicional","Hambúrguer bovino 120g","Queijo muçarela","Alface","Tomate","Maionese"],extras:[["Bacon",4],["Ovo",2],["Cheddar",3],["Burger extra",7]]},
+ {id:"frango",nome:"Crispy Chicken",categoria:"burgers",preco:27.9,descricao:"Frango empanado crocante, queijo, alface e maionese temperada.",imagem:"nuggets.jpg",ingredientes:["Pão brioche","Filé de frango empanado","Queijo","Alface","Maionese temperada"],extras:[["Cheddar",3],["Bacon",4],["Picles",2],["Cebola crispy",3]]},
+ {id:"batata",nome:"Batata Frita",categoria:"porcoes",preco:14.9,descricao:"Batatas douradas e crocantes, com sal na medida.",imagem:"fries.jpg",selo:"Acompanhamento",extras:[["Cheddar cremoso",5],["Bacon em cubos",5],["Molho da casa",2]]},
+ {id:"onion",nome:"Onion Rings",categoria:"porcoes",preco:18.9,descricao:"Anéis de cebola empanados, sequinhos e crocantes.",imagem:"onion-rings.jpg",extras:[["Cheddar cremoso",5],["Molho barbecue",2],["Maionese temperada",2]]},
+ {id:"nuggets",nome:"Chicken Bites",categoria:"porcoes",preco:19.9,descricao:"Porção de pedaços de frango empanados e crocantes.",imagem:"nuggets.jpg",extras:[["Barbecue",2],["Cheddar",5],["Maionese temperada",2]]},
+ {id:"cola",nome:"Refrigerante Cola  lata",categoria:"bebidas",preco:6.5,descricao:"Lata gelada de refrigerante sabor cola.",imagem:"cola.jpg"},
+ {id:"guarana",nome:"Guaraná lata",categoria:"bebidas",preco:6.5,descricao:"Refrigerante de guaraná em lata, bem gelado.",imagem:"soda.jpg"},
+ {id:"limonada",nome:"Limonada suíça",categoria:"bebidas",preco:9.9,descricao:"Bebida cítrica e refrescante feita com limão.",imagem:"soda.jpg"},
+ {id:"milkshake",nome:"Milk-shake de chocolate",categoria:"bebidas",preco:16.9,descricao:"Milk-shake cremoso de chocolate.",imagem:"milkshake.jpg"},
+ {id:"brownie",nome:"Brownie com chocolate",categoria:"sobremesas",preco:12.9,descricao:"Brownie macio com sabor intenso de chocolate.",imagem:"brownie.jpg"},
+ {id:"milkshake-morango",nome:"Milk-shake de morango",categoria:"sobremesas",preco:16.9,descricao:"Milk-shake cremoso com sabor de morango.",imagem:"milkshake.jpg"}
+];
+const $ = (s) => document.querySelector(s);
+const lista = $("#lista-produtos"), modal = $("#modal-produto"), opcoes = $("#opcoes-produto");
+let categoriaAtual = "todos", buscaAtual = "", carrinho = carregarCarrinho(), produtoModal = null, quantidadeModal = 1;
+const moeda = (v) => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+function carregarCarrinho(){try{const v=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");return Array.isArray(v)?v:[]}catch{return []}}
+function salvarCarrinho(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(carrinho))}catch{}}
+function renderizarProdutos(){
+ const filtrados=produtos.filter(p=>(categoriaAtual==="todos"||p.categoria===categoriaAtual)&&(p.nome+" "+p.descricao).toLowerCase().includes(buscaAtual));
+ $("#menu-count").textContent=filtrados.length+" "+(filtrados.length===1?"opção":"opções");
+ lista.innerHTML="";
+ if(!filtrados.length){lista.innerHTML='<div class="sem-resultados">Nenhum produto encontrado. Tente outra busca.</div>';return}
+ const grupos=[{id:"burgers",titulo:"Hambúrgueres",sub:"Feitos na hora, com ingredientes selecionados.",icone:"🍔"},{id:"porcoes",titulo:"Porções e acompanhamentos",sub:"Para deixar seu pedido ainda melhor.",icone:"🍟"},{id:"bebidas",titulo:"Bebidas",sub:"Escolha sua bebida para acompanhar.",icone:"🥤"},{id:"sobremesas",titulo:"Sobremesas",sub:"Um toque doce para fechar o pedido.",icone:"🍫"}];
+ grupos.forEach(g=>{const itens=filtrados.filter(p=>p.categoria===g.id);if(!itens.length)return;const sec=document.createElement("section");sec.className="categoria-secao";sec.innerHTML='<div class="categoria-titulo"><div><span>'+g.icone+'</span><div><h3>'+g.titulo+'</h3><p>'+g.sub+'</p></div></div><small>'+itens.length+' '+(itens.length===1?'produto':'produtos')+'</small></div><div class="produtos"></div>';const grade=sec.querySelector(".produtos");itens.forEach(p=>{const card=document.createElement("article");card.className="produto";card.innerHTML='<div class="produto-imagem"><img src="'+imagens+p.imagem+'" alt="'+p.nome+'" loading="lazy">'+(p.selo?'<span class="produto-selo">'+p.selo+'</span>':"")+'</div><div class="produto-conteudo"><div class="produto-titulo"><h3>'+p.nome+'</h3></div><p>'+p.descricao+'</p><div class="produto-rodape"><strong>'+moeda(p.preco)+'</strong><button class="botao-adicionar" type="button">Adicionar ao carrinho</button></div></div>';card.querySelector("button").addEventListener("click",()=>abrirProduto(p));card.addEventListener("click",e=>{if(e.target.tagName==="IMG"||e.target.classList.contains("produto-imagem"))abrirProduto(p)});grade.appendChild(card)});lista.appendChild(sec)});
+}function iconeCategoria(c){return {burgers:"🍔",porcoes:"🍟",bebidas:"🥤",sobremesas:"🍫"}[c]||"🍴"}
+$("#categorias").addEventListener("click",e=>{const b=e.target.closest("[data-categoria]");if(!b)return;categoriaAtual=b.dataset.categoria;document.querySelectorAll(".categoria").forEach(x=>x.classList.toggle("ativa",x===b));renderizarProdutos()});
+$("#busca-produtos").addEventListener("input",e=>{buscaAtual=e.target.value.trim().toLowerCase();renderizarProdutos()});
+function abrirProduto(p){produtoModal=p;quantidadeModal=1;$("#modal-imagem").src=imagens+p.imagem;$("#modal-imagem").alt=p.nome;$("#modal-categoria").textContent=iconeCategoria(p.categoria)+" PERSONALIZE SEU PEDIDO";$("#modal-titulo").textContent=p.nome;$("#modal-descricao").textContent=p.descricao;$("#nota-item").value="";$("#qtd-valor").textContent="1";opcoes.innerHTML="";
+ if(p.ingredientes?.length){const grupo=document.createElement("div");grupo.className="grupo-opcao";grupo.innerHTML='<div class="grupo-cabecalho"><b>Ingredientes deste lanche</b><small>Desmarque o que deseja retirar</small></div>';p.ingredientes.forEach((item,i)=>{const l=document.createElement("label");l.className="opcao-linha";l.innerHTML='<span><input type="checkbox" data-tipo="remover" value="'+item+'" checked> '+item+'</span>';grupo.appendChild(l)});opcoes.appendChild(grupo)}
+ if(p.extras?.length){const grupo=document.createElement("div");grupo.className="grupo-opcao";grupo.innerHTML='<div class="grupo-cabecalho"><b>Adicionais</b><small>Selecione quantos quiser</small></div>';p.extras.forEach(([nome,preco],i)=>{const l=document.createElement("label");l.className="opcao-linha";l.innerHTML='<span><input type="checkbox" data-tipo="extra" data-preco="'+preco+'" value="'+nome+'"> '+nome+'</span><b class="opcao-preco">+'+moeda(preco)+'</b>';grupo.appendChild(l)});opcoes.appendChild(grupo)}
+ $("#modal-preco").textContent=moeda(p.preco);atualizarPrecoModal();modal.hidden=false;document.body.style.overflow="hidden";$("#fechar-modal").focus()}
+function atualizarPrecoModal(){if(!produtoModal)return;const extras=[...opcoes.querySelectorAll('[data-tipo="extra"]:checked')].reduce((s,x)=>s+Number(x.dataset.preco),0);$("#modal-preco").textContent=moeda((produtoModal.preco+extras)*quantidadeModal)}
+opcoes.addEventListener("change",atualizarPrecoModal);
+$("#qtd-menos").addEventListener("click",()=>{quantidadeModal=Math.max(1,quantidadeModal-1);$("#qtd-valor").textContent=quantidadeModal;atualizarPrecoModal()});
+$("#qtd-mais").addEventListener("click",()=>{quantidadeModal=Math.min(20,quantidadeModal+1);$("#qtd-valor").textContent=quantidadeModal;atualizarPrecoModal()});
+function fecharModal(){modal.hidden=true;document.body.style.overflow="";produtoModal=null}
+$("#fechar-modal").addEventListener("click",fecharModal);modal.addEventListener("click",e=>{if(e.target===modal)fecharModal()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!modal.hidden)fecharModal()});
+$("#confirmar-produto").addEventListener("click",()=>{if(!produtoModal)return;const removidos=[...opcoes.querySelectorAll('[data-tipo="remover"]:not(:checked)')].map(x=>x.value);const extras=[...opcoes.querySelectorAll('[data-tipo="extra"]:checked')].map(x=>({nome:x.value,preco:Number(x.dataset.preco)}));const nota=$("#nota-item").value.trim();const adicional=extras.reduce((s,x)=>s+x.preco,0);const chave=Date.now().toString(36)+Math.random().toString(36).slice(2,7);carrinho.push({chave,id:produtoModal.id,nome:produtoModal.nome,preco:produtoModal.preco+adicional,quantidade:quantidadeModal,removidos,extras,nota});fecharModal();atualizarCarrinho();$("#carrinho").scrollIntoView({behavior:"smooth"})});
+function atualizarCarrinho(){const area=$("#itens-carrinho");area.innerHTML="";let total=0,qtd=0;if(!carrinho.length){area.innerHTML='<div class="empty-cart"><span>🛍️</span><b>Seu carrinho está vazio</b><small>Escolha algo delicioso no cardápio.</small><a href="#cardapio">Ver cardápio →</a></div>'}
+ carrinho.forEach(item=>{const sub=item.preco*item.quantidade;total+=sub;qtd+=item.quantidade;const el=document.createElement("div");el.className="item-carrinho";const info=document.createElement("div");info.className="item-info";const nome=document.createElement("b");nome.textContent=item.quantidade+"x "+item.nome;const det=document.createElement("small");const partes=[];if(item.removidos?.length)partes.push("Sem: "+item.removidos.join(", "));if(item.extras?.length)partes.push("Extras: "+item.extras.map(x=>x.nome).join(", "));if(item.nota)partes.push("Obs.: "+item.nota);det.textContent=partes.join(" • ")||"Padrão da casa";info.append(nome,det);const preco=document.createElement("strong");preco.className="item-price";preco.textContent=moeda(sub);const controls=document.createElement("div");controls.className="item-controls";const menos=botao("−","Diminuir quantidade",()=>mudarQtd(item.chave,-1));const n=document.createElement("span");n.textContent=item.quantidade;const mais=botao("+","Aumentar quantidade",()=>mudarQtd(item.chave,1));const remover=botao("Remover","Remover item",()=>{carrinho=carrinho.filter(x=>x.chave!==item.chave);atualizarCarrinho()});remover.classList.add("item-remove");controls.append(menos,n,mais,remover);el.append(info,preco,controls);area.appendChild(el)});
+ $("#contador-carrinho").textContent=qtd+" "+(qtd===1?"item no carrinho":"itens no carrinho");$("#header-count").textContent=qtd;$("#total-carrinho").textContent=moeda(total);$("#finalizar-pedido").disabled=!carrinho.length;salvarCarrinho()}
+function botao(t,aria,fn){const b=document.createElement("button");b.type="button";b.textContent=t;b.setAttribute("aria-label",aria);b.addEventListener("click",fn);return b}
+function mudarQtd(chave,d){const item=carrinho.find(x=>x.chave===chave);if(!item)return;item.quantidade+=d;if(item.quantidade<=0)carrinho=carrinho.filter(x=>x.chave!==chave);atualizarCarrinho()}
+$("#limpar-carrinho").addEventListener("click",()=>{carrinho=[];atualizarCarrinho();$("#erro-pedido").textContent=""});
+$("#tipo-entrega").addEventListener("change",()=>{$("#endereco-wrap").hidden=$("#tipo-entrega").value!=="Entrega"});
+$("#pagamento").addEventListener("change",()=>{$("#troco-wrap").hidden=$("#pagamento").value!=="Dinheiro"});
+$("#finalizar-pedido").addEventListener("click",()=>{const erro=$("#erro-pedido");erro.textContent="";if(!carrinho.length)return;const nome=$("#nome-cliente").value.trim(),tipo=$("#tipo-entrega").value,endereco=$("#endereco-cliente").value.trim(),pagamento=$("#pagamento").value,troco=$("#troco").value.trim(),obs=$("#observacoes").value.trim();if(!nome){erro.textContent="Informe seu nome para continuar.";$("#nome-cliente").focus();return}if(tipo==="Entrega"&&!endereco){erro.textContent="Informe o endereço para entrega.";$("#endereco-cliente").focus();return}
+ let total=0;const linhas=carrinho.map(i=>{const sub=i.preco*i.quantidade;total+=sub;const det=[];if(i.removidos?.length)det.push("Sem: "+i.removidos.join(", "));if(i.extras?.length)det.push("Adicionais: "+i.extras.map(x=>x.nome+" ("+moeda(x.preco)+")").join(", "));if(i.nota)det.push("Obs.: "+i.nota);return i.quantidade+"x "+i.nome+" — "+moeda(sub)+(det.length?"\n   "+det.join(" | "):"")});
+ const msg=["Olá! Gostaria de fazer um pedido na Bino's Burguer.","Nome: "+nome,"Recebimento: "+tipo,...(tipo==="Entrega"?["Endereço: "+endereco]:[]),"Pagamento: "+pagamento,...(pagamento==="Dinheiro"&&troco?["Troco para: "+troco]:[]),"","ITENS DO PEDIDO",...linhas,"","Subtotal: "+moeda(total),"Taxa de entrega, se houver, a confirmar no atendimento.",...(obs?["","Observações gerais: "+obs]:[])].join("\n");window.open("https://wa.me/"+WHATSAPP_LOJA+"?text="+encodeURIComponent(msg),"_blank","noopener,noreferrer");carrinho=[];atualizarCarrinho();$("#erro-pedido").textContent="";$("#nome-cliente").value="";$("#endereco-cliente").value="";$("#troco").value="";$("#observacoes").value="";});
+renderizarProdutos();atualizarCarrinho();$("#endereco-wrap").hidden=false;$("#troco-wrap").hidden=true;

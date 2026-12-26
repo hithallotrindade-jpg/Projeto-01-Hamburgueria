@@ -1,272 +1,66 @@
 <!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Conheça o Sabor da Casa: hambúrgueres artesanais preparados com ingredientes selecionados."
-    />
-    <title>Bino's Burguer | Hambúrgueres Artesanais</title>
-
-    <link rel="stylesheet" href="style.css" />
-  </head>
-
-  <body>
-    <header class="cabecalho">
-      <div class="container topo">
-        <a href="#inicio" class="logo">Bino's Burguer<span>.</span></a>
-
-        <nav class="navegacao" aria-label="Navegação principal">
-          <a href="#inicio">Início</a>
-          <a href="#sobre">Sobre</a>
-          <a href="#cardapio">Cardápio</a>
-          <a href="#pedido">Pedidos</a>
-        </nav>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171411">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=3">
+  <meta name="description" content="Peça na Bino's Burguer: hambúrgueres artesanais, acompanhamentos e bebidas. Monte seu pedido online.">
+  <title>Bino's Burguer | Cardápio digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="top-strip"><span>🔥 Feito na hora, do jeito que você gosta</span><span>Cardápio digital • Peça em poucos cliques</span></div>
+  <header class="cabecalho">
+    <div class="container topo">
+      <a href="#inicio" class="logo" aria-label="Bino's Burguer, início"><span class="logo-mark">B</span><span>Bino's <b>Burguer</b></span></a>
+      <nav class="navegacao" aria-label="Navegação principal"><a href="#inicio">Início</a><a href="#cardapio">Cardápio</a><a href="#sobre">A casa</a></nav>
+      <a class="header-cart" href="#carrinho"><span aria-hidden="true">🛒</span><span>Meu pedido</span><b id="header-count">0</b></a>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-conteudo">
+        <div class="hero-texto">
+          <span class="eyebrow"><i></i> BURGERS • PORÇÕES • BEBIDAS</span>
+          <h1>Seu próximo<br>pedido favorito<br><em>está aqui.</em></h1>
+          <p>Hambúrguer artesanal, acompanhamentos caprichados e bebidas bem geladas. Escolha, personalize e peça sem complicação.</p>
+          <div class="hero-acoes"><a href="#cardapio" class="botao botao-principal">Explorar cardápio <span>→</span></a><span class="hero-note">Monte do seu jeito</span></div>
+          <div class="hero-stats"><div><strong>14</strong><small>opções deliciosas</small></div><div><strong>100%</strong><small>vontade de repetir</small></div></div>
+        </div>
+        <div class="hero-visual"><div class="hero-photo"><img src="img/produtos/hero-burger.jpg" alt="Hambúrguer artesanal com queijo e salada"></div><div class="photo-stamp"><span>🍔</span><b>Feito para<br>matar sua fome!</b></div><div class="hero-tag">BATEU A FOME?</div></div>
       </div>
-    </header>
-
-    <main>
-      <section class="hero" id="inicio">
-        <div class="container hero-conteudo">
-          <div class="hero-texto">
-            <p class="etiqueta">FEITO COM SABOR E QUALIDADE</p>
-
-            <h1>Seu próximo hambúrguer favorito está aqui.</h1>
-
-            <p class="descricao-hero">
-              Hambúrgueres artesanais, ingredientes selecionados e muito sabor
-              em cada mordida.
-            </p>
-
-            <div class="hero-acoes">
-              <a href="#cardapio" class="botao"> Conheça o cardápio </a>
-
-              <a href="#sobre" class="link-secundario">
-                Conheça nossa história
-              </a>
-            </div>
-          </div>
-
-          <div class="hero-imagem">
-            <img
-              src="img/hamburguer.jpg"
-              alt="Hambúrguer artesanal preparado pela Sabor da Casa"
-            />
-          </div>
-        </div>
-      </section>
-
-      <section class="sobre secao" id="sobre">
-        <div class="container">
-          <p class="etiqueta">NOSSA ESSÊNCIA</p>
-
-          <h2>Sabor que transforma cada momento.</h2>
-
-          <p>
-            No Bino's Burguer, acreditamos que um bom hambúrguer vai além da
-            fome. Por isso, valorizamos ingredientes selecionados, combinações
-            saborosas e o cuidado em cada detalhe.
-          </p>
-        </div>
-      </section>
-
-      <section class="cardapio secao" id="cardapio">
-        <div class="container">
-          <p class="etiqueta">ESCOLHA O SEU FAVORITO</p>
-
-          <h2>Nosso cardápio</h2>
-
-          <p class="introducao-cardapio">
-            Opções preparadas para deixar seu dia mais gostoso.
-          </p>
-
-          <div class="produtos">
-            <article class="produto">
-              <div class="produto-imagem">
-                <img
-                  src="img/hamburguer.jpg"
-                  alt="Hambúrguer com bacon crocante"
-                  loading="lazy"
-                />
-              </div>
-
-              <div class="produto-conteudo">
-                <h3>X-Bacon</h3>
-                <p>Hambúrguer artesanal com queijo e bacon crocante.</p>
-                <strong>R$ 25,00</strong>
-                <button
-                  class="botao botao-produto"
-                  type="button"
-                  data-adicionar
-                  data-nome="X-Bacon"
-                  data-preco="25"
-                >
-                  Adicionar ao pedido
-                </button>
-              </div>
-            </article>
-
-            <article class="produto">
-              <div class="produto-imagem">
-                <img
-                  src="img/x-salada.jpg"
-                  alt="Hambúrguer com queijo, alface e tomate"
-                  loading="lazy"
-                />
-              </div>
-
-              <div class="produto-conteudo">
-                <h3>X-Salada</h3>
-                <p>Hambúrguer com queijo, alface fresca e tomate.</p>
-                <strong>R$ 22,00</strong>
-                <button
-                  class="botao botao-produto"
-                  type="button"
-                  data-adicionar
-                  data-nome="X-Salada"
-                  data-preco="22"
-                >
-                  Adicionar ao pedido
-                </button>
-              </div>
-            </article>
-
-            <article class="produto">
-              <div class="produto-imagem">
-                <img
-                  src="img/duplo-sabor.jpg"
-                  alt="Hambúrguer duplo artesanal"
-                  loading="lazy"
-                />
-              </div>
-
-              <div class="produto-conteudo">
-                <h3>Duplo Sabor</h3>
-                <p>Dois hambúrgueres para quem gosta de muito sabor.</p>
-                <strong>R$ 30,00</strong>
-                <button
-                  class="botao botao-produto"
-                  type="button"
-                  data-adicionar
-                  data-nome="Duplo Sabor"
-                  data-preco="30"
-                >
-                  Adicionar ao pedido
-                </button>
-              </div>
-            </article>
-
-            <article class="produto">
-              <div class="produto-imagem">
-                <img
-                  src="img/batata.jpg"
-                  alt="Porção de batatas fritas crocantes"
-                  loading="lazy"
-                />
-              </div>
-
-              <div class="produto-conteudo">
-                <h3>Batata Frita</h3>
-                <p>Porção de batatas douradas e crocantes.</p>
-                <strong>R$ 12,00</strong>
-                <button
-                  class="botao botao-produto"
-                  type="button"
-                  data-adicionar
-                  data-nome="Batata Frita"
-                  data-preco="12"
-                >
-                  Adicionar ao pedido
-                </button>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="carrinho secao" id="carrinho">
-        <div class="container">
-          <p class="etiqueta">SEU PEDIDO</p>
-          <h2>Meu carrinho</h2>
-          <p id="contador-carrinho">0 itens no carrinho</p>
-          <p>Confira os produtos antes de finalizar.</p>
-
-          <div id="itens-carrinho">
-            <p id="carrinho-vazio">Seu carrinho está vazio.</p>
-          </div>
-
-          <div class="dados-pedido">
-            <label for="nome-cliente">Seu nome *</label>
-            <input
-              type="text"
-              id="nome-cliente"
-              placeholder="Digite seu nome"
-              maxlength="80"
-              autocomplete="name"
-              required
-            />
-
-            <label for="observacoes">Observações (opcional)</label>
-            <textarea
-              id="observacoes"
-              rows="3"
-              maxlength="300"
-              placeholder="Ex.: sem cebola, retirar algum ingrediente..."
-            ></textarea>
-
-            <p id="erro-pedido" role="alert" aria-live="polite"></p>
-          </div>
-
-          <div class="resumo-carrinho">
-            <p>
-              Total do pedido:
-              <strong id="total-carrinho">R$ 0,00</strong>
-            </p>
-
-            <button class="botao" type="button" id="limpar-carrinho">
-              Limpar carrinho
-            </button>
-
-            <button class="botao" type="button" id="finalizar-pedido" disabled>
-              Finalizar pelo WhatsApp
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <section class="pedido secao" id="pedido">
-        <div class="container pedido-conteudo">
-          <p class="etiqueta">BATEU A FOME?</p>
-
-          <h2>Seu próximo pedido começa aqui.</h2>
-
-          <p>
-            Escolha seus favoritos e entre em contato para fazer seu pedido pelo
-            WhatsApp.
-          </p>
-
-          <a
-            class="botao"
-            href="https://wa.me/55000000000?text=Ol%C3%A1%21%20Quero%20fazer%20um%20pedido."
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Fazer meu pedido
-          </a>
-        </div>
-      </section>
-    </main>
-
-    <footer class="rodape">
+    </section>
+    <section class="benefits"><div class="container benefits-grid"><div><span>🍔</span><p><b>Monte seu burger</b><small>Personalize ingredientes e adicionais</small></p></div><div><span>🍟</span><p><b>Complete o pedido</b><small>Porções e bebidas para acompanhar</small></p></div><div><span>💬</span><p><b>Peça pelo WhatsApp</b><small>Confira tudo antes de enviar</small></p></div></div></section>
+    <section class="cardapio secao" id="cardapio">
       <div class="container">
-        <a href="#inicio" class="logo">Bino's Burguer<span>.</span></a>
-        <p>Feito com carinho para quem ama hambúrguer.</p>
-        <p class="copyright">
-          Bino's Burguer © 2026. Todos os direitos reservados.
-        </p>
+        <div class="section-heading"><div><span class="eyebrow"><i></i> ESCOLHA O QUE VAI PEDIR</span><h2>Cardápio <em>da casa</em></h2><p>Escolha seus favoritos e adicione ao pedido.</p></div><span class="menu-count" id="menu-count">14 opções</span></div>
+        <div class="menu-tools"><label class="search-box"><span>⌕</span><input id="busca-produtos" type="search" placeholder="Buscar no cardápio..." aria-label="Buscar produtos"></label><div class="categorias" id="categorias" aria-label="Categorias do cardápio"><button class="categoria ativa" data-categoria="todos">Todos</button><button class="categoria" data-categoria="burgers">🍔 Hambúrgueres</button><button class="categoria" data-categoria="porcoes">🍟 Porções</button><button class="categoria" data-categoria="bebidas">🥤 Bebidas</button><button class="categoria" data-categoria="sobremesas">🍫 Sobremesas</button></div></div>
+        <div class="produtos" id="lista-produtos" aria-live="polite"></div>
       </div>
-    </footer>
-    <script src="script.js"></script>
-  </body>
+    </section>
+    <section class="sobre secao" id="sobre"><div class="container sobre-inner"><div class="sobre-image"><img src="img/produtos/fries.jpg" alt="Porção de batatas fritas crocantes" loading="lazy"><span>🍟</span></div><div class="sobre-text"><span class="eyebrow"><i></i> NOSSA ESSÊNCIA</span><h2>O capricho está<br><em>em cada detalhe.</em></h2><p>Na Bino's Burguer, cada combinação é pensada para deixar seu pedido ainda mais gostoso. Escolha seus favoritos, adicione seus extras e monte uma experiência do seu jeito.</p><a href="#cardapio" class="text-link">Montar meu pedido <span>→</span></a></div></div></section>
+    <section class="carrinho secao" id="carrinho"><div class="container cart-layout">
+      <div class="cart-intro"><span class="eyebrow"><i></i> QUASE LÁ</span><h2>Seu pedido,<br><em>do seu jeito.</em></h2><p>Confira os produtos e personalizações. Depois, preencha seus dados para enviar o pedido pelo WhatsApp.</p><div class="cart-assurance">🔒 Você confere o resumo antes de enviar.</div></div>
+      <div class="cart-panel"><div class="cart-panel-head"><div><h3>Resumo do pedido</h3><p id="contador-carrinho">0 itens no carrinho</p></div><span class="cart-icon">🛒</span></div>
+        <div id="itens-carrinho"><div class="empty-cart"><span>🛍️</span><b>Seu carrinho está vazio</b><small>Escolha algo delicioso no cardápio.</small><a href="#cardapio">Ver cardápio →</a></div></div>
+        <div class="dados-pedido"><label for="nome-cliente">Seu nome *</label><input type="text" id="nome-cliente" placeholder="Como podemos chamar você?" maxlength="80" autocomplete="name">
+          <label for="tipo-entrega">Como deseja receber? *</label><select id="tipo-entrega"><option value="Entrega">Entrega</option><option value="Retirada no local">Retirada no local</option></select>
+          <div id="endereco-wrap"><label for="endereco-cliente">Endereço para entrega *</label><input type="text" id="endereco-cliente" placeholder="Rua, número, bairro e complemento" maxlength="180" autocomplete="street-address"></div>
+          <label for="pagamento">Forma de pagamento *</label><select id="pagamento"><option value="Pix">Pix</option><option value="Cartão">Cartão</option><option value="Dinheiro">Dinheiro</option></select>
+          <div id="troco-wrap" hidden><label for="troco">Precisa de troco para quanto?</label><input type="text" id="troco" placeholder="Ex.: R$ 100,00" maxlength="30"></div>
+          <label for="observacoes">Observações gerais <span>(opcional)</span></label><textarea id="observacoes" rows="2" maxlength="300" placeholder="Alguma orientação para o pedido?"></textarea><p id="erro-pedido" role="alert" aria-live="polite"></p>
+        </div>
+        <div class="resumo-carrinho"><div class="total-line"><span>Subtotal dos produtos</span><strong id="total-carrinho">R$ 0,00</strong></div><small class="nota-entrega">Taxa de entrega, se houver, será confirmada no atendimento.</small><button class="botao botao-finalizar" type="button" id="finalizar-pedido" disabled>Enviar pedido pelo WhatsApp <span>→</span></button><button class="clear-cart" type="button" id="limpar-carrinho">Limpar carrinho</button></div>
+      </div>
+    </div></section>
+    <section class="final-cta"><div class="container"><span>🤤</span><div><h2>A fome não espera.</h2><p>Escolha seus favoritos e monte seu pedido.</p></div><a href="#cardapio" class="botao botao-claro">Ver cardápio <span>→</span></a></div></section>
+  </main>
+  <footer class="rodape"><div class="container footer-inner"><a href="#inicio" class="logo"><span class="logo-mark">B</span><span>Bino's <b>Burguer</b></span></a><p>Feito com carinho para quem ama comer bem.</p><small>© 2026 Bino's Burguer. Cardápio demonstrativo.</small></div></footer>
+  <div class="modal-backdrop" id="modal-produto" hidden><section class="produto-modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo"><button class="modal-fechar" id="fechar-modal" aria-label="Fechar">×</button><div class="modal-grid"><div class="modal-foto"><img id="modal-imagem" src="" alt=""></div><div class="modal-conteudo"><span class="eyebrow" id="modal-categoria">PERSONALIZE</span><h2 id="modal-titulo">Produto</h2><p id="modal-descricao"></p><div id="opcoes-produto"></div><div class="modal-nota"><label for="nota-item">Observação deste item <span>(opcional)</span></label><textarea id="nota-item" rows="2" maxlength="180" placeholder="Ex.: bem passado, molho à parte..."></textarea></div><div class="modal-final"><div><small>Valor do item</small><strong id="modal-preco">R$ 0,00</strong></div><div class="modal-qtd"><button id="qtd-menos" type="button" aria-label="Diminuir quantidade">−</button><b id="qtd-valor">1</b><button id="qtd-mais" type="button" aria-label="Aumentar quantidade">+</button></div></div><button class="botao botao-principal modal-adicionar" id="confirmar-produto" type="button">Adicionar ao pedido <span>→</span></button></div></div></section></div>
+  <script src="script.js"></script>
+</body>
 </html>
